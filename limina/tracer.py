@@ -270,6 +270,7 @@ class LiminaMonitor:
                         "lock": threading.Lock()
                     }
                     token = _active_session_ctx.set(ctx)
+                    output_text = "EXECUTION_INTERRUPTED"
                     try:
                         result = await func(*args, **kwargs)
                         output_text = str(result)
@@ -318,6 +319,7 @@ class LiminaMonitor:
                         "lock": threading.Lock()
                     }
                     token = _active_session_ctx.set(ctx)
+                    output_text = "EXECUTION_INTERRUPTED"
                     try:
                         result = func(*args, **kwargs)
                         output_text = str(result)
